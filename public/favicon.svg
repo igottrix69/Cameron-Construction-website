@@ -1,10 +1,7 @@
 <svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
   <rect width="128" height="128" rx="26" fill="#1B2D4F"/>
-  <g transform="translate(6 4) scale(0.92)">
-    <polygon points="20,18 44,18 44,110 20,110 10,64" fill="#FFFFFF"/>
-    <polygon points="38,18 104,18 88,42 38,42" fill="#FFFFFF"/>
-    <polygon points="38,86 104,86 88,110 38,110" fill="#FFFFFF"/>
-    <polygon points="56,50 102,50 92,66 46,66" fill="#3FA9D6"/>
-    <polygon points="46,70 92,70 102,86 56,86" fill="#E8582A"/>
-  </g>
+  <polygon points="47,17 94,17 84,32 65,32 17,64" fill="#FFFFFF"/>
+  <polygon points="47,111 94,111 84,96 65,96 17,64" fill="#FFFFFF"/>
+  <polygon points="67,50 94,50 101,65 64,65" fill="#3FA9D6"/>
+  <polygon points="65,68 103,68 111,83 73,83" fill="#E8582A"/>
 </svg>

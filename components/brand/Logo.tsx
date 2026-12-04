@@ -18,13 +18,12 @@ export function LogoMark({ frame = '#1B2D4F', className }: { frame?: string; cla
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
     >
-      {/* Navy chevron frame */}
-      <polygon points="16,14 42,14 42,114 16,114 4,64" fill={frame} />
-      <polygon points="34,14 108,14 90,40 34,40" fill={frame} />
-      <polygon points="34,88 108,88 90,114 34,114" fill={frame} />
-      {/* Cyan + orange accent stripes */}
-      <polygon points="54,49 106,49 95,66 43,66" fill="#3FA9D6" />
-      <polygon points="43,71 95,71 106,88 54,88" fill="#E8582A" />
+      {/* Navy chevron frame — solid left wedge, thin centre gap, mouth open at right */}
+      <polygon points="47,17 94,17 84,32 64,32 64,61 17,64" fill={frame} />
+      <polygon points="47,111 94,111 84,96 64,96 64,67 17,64" fill={frame} />
+      {/* Cyan trapezoid over orange parallelogram, set in the mouth */}
+      <polygon points="68,49 96,49 103,63 66,63" fill="#3FA9D6" />
+      <polygon points="66,69 103,69 111,84 74,84" fill="#E8582A" />
     </svg>
   );
 }
