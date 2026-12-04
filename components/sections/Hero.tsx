@@ -108,7 +108,7 @@ export function Hero() {
       </Container>
 
       {/* Scroll indicator */}
-      <div className="absolute inset-x-0 bottom-6 z-10 flex justify-center" aria-hidden>
+      <div className="absolute inset-x-0 bottom-6 z-10 hidden justify-center sm:flex" aria-hidden>
         <div className="flex h-10 w-6 items-start justify-center rounded-full border-2 border-white/40 p-1.5">
           <span className="h-1.5 w-1 rounded-full bg-white/80 animate-scroll-dot" />
         </div>

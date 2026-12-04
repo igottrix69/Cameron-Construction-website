@@ -15,10 +15,15 @@
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    /* clip transient/decorative horizontal overflow (reveal transforms,
+       watermarks) without creating a scroll container — keeps position:sticky */
+    overflow-x: clip;
   }
 
   body {
     @apply bg-white text-ink font-sans antialiased;
+    overflow-x: clip;
+    max-width: 100%;
   }
 
   h1, h2, h3, h4, h5 {

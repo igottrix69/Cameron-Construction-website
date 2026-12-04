@@ -9,7 +9,7 @@
  * your own CDN). Keep landscape, high-resolution images for best results.
  */
 
-const px = (id: number, w = 1600) =>
+const px = (id: number, w = 1280) =>
   `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
 
 export const photos = {
