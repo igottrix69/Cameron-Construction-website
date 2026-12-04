@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy: #1b2d4f;
+  --orange: #e8582a;
+  --sky: #3fa9d6;
+  --font-inter: 'Inter';
+  --font-jakarta: 'Plus Jakarta Sans';
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-white text-ink font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: var(--orange);
+    color: #fff;
+  }
+
+  /* Accessible focus ring */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--sky);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .container-wide {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-orange;
+  }
+
+  .link-underline {
+    @apply relative inline-flex items-center gap-1.5 font-semibold text-orange transition-colors;
+  }
+  .link-underline::after {
+    content: '';
+    @apply absolute -bottom-0.5 left-0 h-px w-0 bg-orange transition-all duration-300;
+  }
+  .link-underline:hover::after {
+    @apply w-full;
+  }
+
+  /* Engineered "blueprint" grid background */
+  .bp-grid {
+    background-image:
+      linear-gradient(rgba(63, 169, 214, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(63, 169, 214, 0.08) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  .bp-grid-dark {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  /* Topographic contour accent (civil engineering motif) */
+  .topo {
+    background-image: radial-gradient(
+      ellipse at top right,
+      rgba(63, 169, 214, 0.14),
+      transparent 60%
+    );
+  }
+
+  .chevron-sep {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      var(--orange) 0,
+      var(--orange) 14px,
+      transparent 14px,
+      transparent 28px
+    );
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  .mask-fade-r {
+    -webkit-mask-image: linear-gradient(90deg, #000 70%, transparent);
+    mask-image: linear-gradient(90deg, #000 70%, transparent);
+  }
+  /* Photographic background that degrades to navy if the image is unavailable */
+  .photo-bg {
+    background-color: #152439;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+}
