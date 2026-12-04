@@ -8,23 +8,20 @@ type LogoProps = {
   href?: string | null;
 };
 
-export function LogoMark({ frame = '#1B2D4F', className }: { frame?: string; className?: string }) {
+// The official Cameron Construction emblem (white mark, transparent background).
+// `frame` is kept for call-site API compatibility; the artwork is the supplied
+// white emblem, used throughout on dark backgrounds.
+export function LogoMark({ frame, className }: { frame?: string; className?: string }) {
+  void frame;
   return (
-    <svg
-      viewBox="0 0 128 128"
-      className={className}
-      role="img"
-      aria-label="Cameron Construction Services"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      {/* Navy chevron frame — solid left wedge, thin centre gap, mouth open at right */}
-      <polygon points="47,17 94,17 84,32 64,32 64,61 17,64" fill={frame} />
-      <polygon points="47,111 94,111 84,96 64,96 64,67 17,64" fill={frame} />
-      {/* Cyan trapezoid over orange parallelogram, set in the mouth */}
-      <polygon points="68,49 96,49 103,63 66,63" fill="#3FA9D6" />
-      <polygon points="66,69 103,69 111,84 74,84" fill="#E8582A" />
-    </svg>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src="/images/cc-emblem.png"
+      alt=""
+      aria-hidden
+      draggable={false}
+      className={cn('object-contain', className)}
+    />
   );
 }
 
