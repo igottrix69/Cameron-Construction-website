@@ -15,7 +15,7 @@ const px = (id: number, w = 1280) =>
   `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
 
 export const photos = {
-  heroHome: px(1029615),
+  heroHome: '/images/hero-home.webp',
   quality: px(1216589),
   environment: px(957024),
   about: px(159306),
