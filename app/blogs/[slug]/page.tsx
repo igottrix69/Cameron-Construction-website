@@ -26,13 +26,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
 }
 
 function body(blog: Blog) {
-  return [
-    blog.excerpt,
-    `For a civil contractor operating across Papua New Guinea, ${blog.category.toLowerCase()} is never a box-ticking exercise. It is the practical difference between a project that runs to schedule and one that does not. At Cameron Construction, our approach starts with the fundamentals: the right people, the right plant, and a plan grounded in real site conditions.`,
-    'We control the process end-to-end — from early consultation through delivery and handover — because that is how quality is guaranteed. By owning our specialised construction and cargo equipment and maintaining it to industry standards, we keep our projects moving even in the most remote and challenging environments.',
-    'Just as importantly, we do this responsibly. Preventing pollution, complying with the highest standards of legislation, and engaging genuinely with local communities are built into our standard operating procedures. The result is work that lasts — and relationships that do too.',
-    'If you have a project in mind, our team would be glad to talk it through and recommend the most effective, cost-efficient solution for your needs.',
-  ];
+  return [blog.excerpt];
 }
 
 export default function BlogPostPage({ params }: { params: { slug: string } }) {
@@ -79,10 +73,10 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
         <Container>
           <div className="mx-auto max-w-2xl">
             <p className="font-display text-xl font-semibold leading-relaxed text-navy">{paragraphs[0]}</p>
-            <div className="mt-6 space-y-5 text-base leading-relaxed text-gray-mid">
-              {paragraphs.slice(1).map((p, i) => (
-                <p key={i}>{p}</p>
-              ))}
+            <div className="mt-8 rounded-2xl border border-sky/20 bg-sky-50/60 p-6 text-center">
+              <p className="text-sm font-medium text-navy">
+                Full article coming soon. Contact our team for more information on this topic.
+              </p>
             </div>
           </div>
         </Container>

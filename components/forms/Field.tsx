@@ -15,12 +15,17 @@ export function Label({
   return (
     <label htmlFor={htmlFor} className="mb-1.5 block text-sm font-semibold text-navy">
       {children}
-      {required && <span className="ml-0.5 text-orange">*</span>}
+      {required && <span className="ml-0.5 text-orange" aria-hidden="true">*</span>}
+      {required && <span className="sr-only"> (required)</span>}
     </label>
   );
 }
 
-export function FieldError({ message }: { message?: string }) {
+export function FieldError({ id, message }: { id?: string; message?: string }) {
   if (!message) return null;
-  return <p className={cn('mt-1.5 text-xs font-medium text-orange-600')}>{message}</p>;
+  return (
+    <p id={id} role="alert" className={cn('mt-1.5 text-xs font-medium text-orange-600')}>
+      {message}
+    </p>
+  );
 }

@@ -17,10 +17,8 @@ export const site = {
     email: 'info@cameronpng.com',
   },
   social: [
-    { name: 'Facebook', href: 'https://facebook.com', icon: 'facebook' },
-    { name: 'X', href: 'https://x.com', icon: 'twitter' },
-    { name: 'Instagram', href: 'https://instagram.com', icon: 'instagram' },
-    { name: 'LinkedIn', href: 'https://linkedin.com', icon: 'linkedin' },
+    { name: 'Facebook', href: '#', icon: 'facebook' },
+    { name: 'LinkedIn', href: '#', icon: 'linkedin' },
   ],
 } as const;
 
@@ -63,3 +61,9 @@ export const navItems: NavItem[] = [
 export const aboutLinks = navItems.find((n) => n.label === 'About Us')!.children!;
 export const serviceLinks = navItems.find((n) => n.label === 'Services')!.children!;
 export const recruitmentLinks = navItems.find((n) => n.label === 'Recruitment')!.children!;
+
+export const legalLinks = [
+  { label: 'Privacy Policy', href: '/privacy-policy' },
+  { label: 'Terms & Conditions', href: '/terms' },
+  { label: 'Cookie Policy', href: '/cookie-policy' },
+];

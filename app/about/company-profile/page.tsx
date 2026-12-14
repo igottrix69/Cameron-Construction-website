@@ -20,7 +20,7 @@ const keyPoints = [
   'Skilled workforce with expertise in best-practice safety and management systems',
   'Large plant fleet supporting long-term remote projects',
   'Ability to secure repeat work from developers and major civil companies',
-  'Consistently completing projects on-time and under-budget',
+  'Strong track record of delivering projects on time and within budget',
 ];
 
 const peoplePoints = [

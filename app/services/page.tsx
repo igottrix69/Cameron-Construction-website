@@ -106,12 +106,12 @@ export default function ServicesPage() {
                 A strong, stable workforce of 90
               </h2>
               <p className="mt-5 text-lg leading-relaxed text-gray-mid">
-                Cameron Construction employs 90 people and operates free from industrial strikes or disputes. We work
+                Cameron Construction employs 90 people and maintains a strong record of stable industrial relations. We work
                 with government authorities, mining companies, consultants and private businesses across PNG.
               </p>
               <div className="mt-6 inline-flex items-center gap-3 rounded-full bg-gray-fog px-5 py-3 text-sm font-semibold text-navy">
                 <Users2 className="h-5 w-5 text-sky" aria-hidden />
-                90 employees · zero industrial disputes
+                90 employees · stable industrial relations
               </div>
             </ScrollReveal>
 

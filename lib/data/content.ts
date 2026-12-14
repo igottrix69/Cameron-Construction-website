@@ -95,7 +95,7 @@ export const stats = [
   { value: 2002, label: 'Established', suffix: '', format: 'year' as const },
   { value: 35, label: 'Years of combined experience', suffix: '+' },
   { value: 90, label: 'Skilled employees', suffix: '' },
-  { value: 100, label: 'Committed to PNG', suffix: '%' },
+  { value: 6, label: 'Core service areas', suffix: '' },
 ];
 
 export const environmentParagraphs = [

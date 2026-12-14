@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
+import Link from 'next/link';
 import { Upload, CheckCircle2, Loader2, Send } from 'lucide-react';
 import { fieldBase, Label, FieldError } from './Field';
 import { cn } from '@/lib/utils';
@@ -15,6 +16,9 @@ const schema = z.object({
   position: z.string().min(2, 'Please enter a position of interest'),
   linkedin: z.enum(['yes', 'no']),
   employment: z.enum(['full-time', 'part-time', 'contract']),
+  privacyConsent: z.literal(true, {
+    errorMap: () => ({ message: 'You must agree to the Privacy Policy to submit this application' }),
+  }),
 });
 
 type FormValues = z.infer<typeof schema>;
@@ -28,6 +32,7 @@ const employmentOptions = [
 export function RecruitmentForm() {
   const [submitted, setSubmitted] = useState(false);
   const [fileName, setFileName] = useState<string | null>(null);
+  const [honeypot, setHoneypot] = useState('');
   const {
     register,
     handleSubmit,
@@ -39,6 +44,7 @@ export function RecruitmentForm() {
   });
 
   async function onSubmit(_data: FormValues) {
+    if (honeypot) return;
     await new Promise((r) => setTimeout(r, 900));
     setSubmitted(true);
     reset();
@@ -48,20 +54,51 @@ export function RecruitmentForm() {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
+      {/* Honeypot */}
+      <div className="absolute -left-[9999px]" aria-hidden="true">
+        <label htmlFor="company">Company</label>
+        <input
+          id="company"
+          type="text"
+          name="company"
+          tabIndex={-1}
+          autoComplete="off"
+          value={honeypot}
+          onChange={(e) => setHoneypot(e.target.value)}
+        />
+      </div>
+
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <Label htmlFor="fullName" required>
             Full Name
           </Label>
-          <input id="fullName" className={fieldBase} placeholder="Your full name" {...register('fullName')} />
-          <FieldError message={errors.fullName?.message} />
+          <input
+            id="fullName"
+            className={fieldBase}
+            placeholder="Your full name"
+            aria-required="true"
+            aria-invalid={!!errors.fullName}
+            aria-describedby={errors.fullName ? 'fullName-error' : undefined}
+            {...register('fullName')}
+          />
+          <FieldError id="fullName-error" message={errors.fullName?.message} />
         </div>
         <div>
           <Label htmlFor="remail" required>
             Email
           </Label>
-          <input id="remail" type="email" className={fieldBase} placeholder="you@example.com" {...register('email')} />
-          <FieldError message={errors.email?.message} />
+          <input
+            id="remail"
+            type="email"
+            className={fieldBase}
+            placeholder="you@example.com"
+            aria-required="true"
+            aria-invalid={!!errors.email}
+            aria-describedby={errors.email ? 'remail-error' : undefined}
+            {...register('email')}
+          />
+          <FieldError id="remail-error" message={errors.email?.message} />
         </div>
       </div>
 
@@ -70,15 +107,31 @@ export function RecruitmentForm() {
           <Label htmlFor="rphone" required>
             Phone
           </Label>
-          <input id="rphone" className={fieldBase} placeholder="+675 ..." {...register('phone')} />
-          <FieldError message={errors.phone?.message} />
+          <input
+            id="rphone"
+            className={fieldBase}
+            placeholder="+675 ..."
+            aria-required="true"
+            aria-invalid={!!errors.phone}
+            aria-describedby={errors.phone ? 'rphone-error' : undefined}
+            {...register('phone')}
+          />
+          <FieldError id="rphone-error" message={errors.phone?.message} />
         </div>
         <div>
           <Label htmlFor="position" required>
             Position of interest
           </Label>
-          <input id="position" className={fieldBase} placeholder="e.g. Plant Operator" {...register('position')} />
-          <FieldError message={errors.position?.message} />
+          <input
+            id="position"
+            className={fieldBase}
+            placeholder="e.g. Plant Operator"
+            aria-required="true"
+            aria-invalid={!!errors.position}
+            aria-describedby={errors.position ? 'position-error' : undefined}
+            {...register('position')}
+          />
+          <FieldError id="position-error" message={errors.position?.message} />
         </div>
       </div>
 
@@ -120,6 +173,27 @@ export function RecruitmentForm() {
         </div>
       </div>
 
+      <div>
+        <label className="flex items-start gap-3 text-sm text-gray-mid">
+          <input
+            type="checkbox"
+            className="mt-0.5 h-4 w-4 rounded border-navy-200 text-orange accent-orange"
+            aria-required="true"
+            aria-invalid={!!errors.privacyConsent}
+            aria-describedby={errors.privacyConsent ? 'rprivacy-error' : undefined}
+            {...register('privacyConsent')}
+          />
+          <span>
+            I agree to the{' '}
+            <Link href="/privacy-policy" className="font-semibold text-navy underline hover:text-orange" target="_blank">
+              Privacy Policy
+            </Link>
+            . My information will be used only to process this application.
+          </span>
+        </label>
+        <FieldError id="rprivacy-error" message={errors.privacyConsent?.message} />
+      </div>
+
       <div className="flex items-center gap-4 pt-1">
         <button
           type="submit"
@@ -137,7 +211,7 @@ export function RecruitmentForm() {
           )}
         </button>
         {submitted && (
-          <span className="inline-flex items-center gap-1.5 text-sm font-medium text-sky-600">
+          <span role="status" className="inline-flex items-center gap-1.5 text-sm font-medium text-sky-600">
             <CheckCircle2 className="h-4 w-4" /> Application received — thank you!
           </span>
         )}

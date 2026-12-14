@@ -50,14 +50,14 @@ export function QualitySection() {
                 className="photo-bg aspect-[4/3] w-full"
                 style={{ backgroundImage: `url('${photos.quality}')` }}
                 role="img"
-                aria-label="Construction site with safety-first operations"
+                aria-label="Construction site illustrating safety-first operations"
               />
               <div className="absolute inset-0 bg-gradient-to-tr from-navy-900/70 via-navy-900/10 to-transparent" aria-hidden />
             </div>
             <div className="absolute -bottom-6 -left-6 hidden rounded-2xl bg-orange px-6 py-5 text-white shadow-card-hover sm:block">
-              <div className="font-display text-3xl font-extrabold leading-none">100%</div>
+              <div className="font-display text-3xl font-extrabold leading-none">Safety</div>
               <div className="mt-1 text-xs font-medium uppercase tracking-wider text-white/90">
-                Safety commitment
+                Our top priority
               </div>
             </div>
           </ScrollReveal>

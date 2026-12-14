@@ -66,7 +66,7 @@ export default function AboutPage() {
                   className="photo-bg aspect-[4/3] w-full"
                   style={{ backgroundImage: `url('${photos.about}')` }}
                   role="img"
-                  aria-label="Cameron Construction team on site"
+                  aria-label="Construction team working on site"
                 />
                 <div className="absolute inset-0 bg-gradient-to-tr from-navy-900/70 to-transparent" aria-hidden />
               </div>

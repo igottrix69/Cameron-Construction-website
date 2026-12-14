@@ -1,12 +1,14 @@
 /**
  * Central photography config.
  *
+ * IMPORTANT: These are stock images from Pexels used as placeholders.
+ * Replace with the company's own photography before going live.
+ * Pexels images are free for commercial use but should not be presented
+ * as the company's own work or projects.
+ *
  * Images are rendered as CSS background layers UNDER a navy gradient overlay,
  * so if a URL is blocked, slow, or unavailable the section still looks
  * intentional (deep navy + blueprint grid) rather than showing a broken image.
- *
- * To use your own photography, replace the URLs below (Pexels / Unsplash /
- * your own CDN). Keep landscape, high-resolution images for best results.
  */
 
 const px = (id: number, w = 1280) =>

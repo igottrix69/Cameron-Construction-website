@@ -92,11 +92,19 @@ export function Footer() {
       </Container>
 
       <div className="relative border-t border-white/10">
-        <Container className="flex flex-col items-center justify-between gap-3 py-6 text-sm text-navy-200 sm:flex-row">
+        <Container className="flex flex-col items-center justify-between gap-4 py-6 text-sm text-navy-200 sm:flex-row">
           <p>© {Math.max(new Date().getFullYear(), 2026)} {site.name}. All rights reserved.</p>
-          <p className="text-navy-300">
-            Built in Papua New Guinea · {site.location}
-          </p>
+          <nav aria-label="Legal" className="flex flex-wrap items-center gap-x-4 gap-y-1 text-navy-300">
+            <Link href="/privacy-policy" className="transition-colors hover:text-orange">
+              Privacy Policy
+            </Link>
+            <Link href="/terms" className="transition-colors hover:text-orange">
+              Terms &amp; Conditions
+            </Link>
+            <Link href="/cookie-policy" className="transition-colors hover:text-orange">
+              Cookie Policy
+            </Link>
+          </nav>
         </Container>
       </div>
     </footer>

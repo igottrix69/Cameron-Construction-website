@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Search, X, Tag as TagIcon, Phone, Mail } from 'lucide-react';
 import { equipment, equipmentCategories, formatKina, type Equipment } from '@/lib/data/equipment';
@@ -12,6 +12,21 @@ export function EquipmentExplorer() {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<(typeof equipmentCategories)[number]>('All');
   const [active, setActive] = useState<Equipment | null>(null);
+
+  const closeModal = useCallback(() => setActive(null), []);
+
+  useEffect(() => {
+    if (!active) return;
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === 'Escape') closeModal();
+    }
+    document.addEventListener('keydown', onKeyDown);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = '';
+    };
+  }, [active, closeModal]);
 
   const filtered = useMemo(() => {
     return equipment.filter((e) => {
