@@ -16,7 +16,7 @@ const px = (id: number, w = 1280) =>
 
 export const photos = {
   heroHome: '/images/hero-home.webp',
-  quality: px(1216589),
+  quality: '/images/quality.webp',
   environment: px(957024),
   about: px(159306),
   companyProfile: px(1078879),
