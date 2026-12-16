@@ -1,20 +1,18 @@
 /**
  * Central photography config.
  *
- * Images are rendered as CSS background layers UNDER a navy gradient overlay,
- * so if a URL is blocked, slow, or unavailable the section still looks
- * intentional (deep navy + blueprint grid) rather than showing a broken image.
- *
- * To use your own photography, replace the URLs below (Pexels / Unsplash /
- * your own CDN). Keep landscape, high-resolution images for best results.
+ * To use your own photos: place them in public/images/ and reference them
+ * as '/images/your-file.webp'. Local images are always allowed.
+ * Remote URLs (Pexels, Unsplash, your own CDN) also work — add the hostname
+ * to next.config.mjs remotePatterns if using Next.js <Image>.
  */
 
 const px = (id: number, w = 1280) =>
   `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
 
 export const photos = {
-  heroHome: px(1029615),
-  quality: px(1216589),
+  heroHome: '/images/hero-home.webp',
+  quality: '/images/quality.webp',
   environment: px(957024),
   about: px(159306),
   companyProfile: px(1078879),
