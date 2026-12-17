@@ -44,10 +44,10 @@ export default function AdminDashboard() {
   const lastLogin = history.find((h) => h.success);
 
   return (
-    <div className="p-6 lg:p-8">
+    <div className="p-4 sm:p-6 lg:p-8">
       <div className="mb-8">
-        <h1 className="flex items-center gap-3 text-2xl font-bold text-slate-900">
-          <LayoutDashboard className="h-7 w-7 text-blue-600" />
+        <h1 className="flex items-center gap-3 text-xl font-bold text-slate-900 sm:text-2xl">
+          <LayoutDashboard className="h-6 w-6 text-blue-600 sm:h-7 sm:w-7" />
           Dashboard
         </h1>
         <p className="mt-1 text-sm text-slate-500">Admin overview and security monitoring</p>
@@ -131,7 +131,9 @@ export default function AdminDashboard() {
         <div className="border-b border-slate-200 px-5 py-4">
           <h2 className="font-semibold text-slate-900">Login History</h2>
         </div>
-        <div className="overflow-x-auto">
+
+        {/* Desktop table */}
+        <div className="hidden overflow-x-auto md:block">
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-slate-100 bg-slate-50">
@@ -179,6 +181,39 @@ export default function AdminDashboard() {
               )}
             </tbody>
           </table>
+        </div>
+
+        {/* Mobile card list */}
+        <div className="divide-y divide-slate-100 md:hidden">
+          {history.length === 0 ? (
+            <div className="px-4 py-8 text-center text-slate-400">No login history yet</div>
+          ) : (
+            history.slice(0, 50).map((attempt, i) => (
+              <div key={i} className="px-4 py-3">
+                <div className="flex items-center justify-between">
+                  {attempt.success ? (
+                    <span className="inline-flex items-center gap-1 rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-medium text-green-700">
+                      <CheckCircle2 className="h-3 w-3" /> Success
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center gap-1 rounded-full bg-red-100 px-2.5 py-0.5 text-xs font-medium text-red-700">
+                      <AlertTriangle className="h-3 w-3" /> Failed
+                    </span>
+                  )}
+                  <span className="text-xs text-slate-500">{formatTime(attempt.timestamp)}</span>
+                </div>
+                <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-500">
+                  <span className="inline-flex items-center gap-1">
+                    <DeviceIcon device={attempt.device} />
+                    {attempt.device}
+                  </span>
+                  <span>{attempt.browser}</span>
+                  <span>{attempt.os}</span>
+                  <span>{attempt.screenRes}</span>
+                </div>
+              </div>
+            ))
+          )}
         </div>
       </div>
     </div>

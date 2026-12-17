@@ -8,10 +8,10 @@ import {
   Trash2,
   X,
   Save,
-  ImageIcon,
 } from 'lucide-react';
 import { blogs as defaultBlogs, formatDate } from '@/lib/data/blogs';
 import { getBlogList, setBlogList, type StoredBlog } from '@/lib/admin/store';
+import { ImageUpload } from '@/components/admin/ImageUpload';
 
 const emptyBlog: StoredBlog = {
   slug: '',
@@ -86,11 +86,11 @@ export default function BlogsPage() {
   };
 
   return (
-    <div className="p-6 lg:p-8">
+    <div className="p-4 sm:p-6 lg:p-8">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="flex items-center gap-3 text-2xl font-bold text-slate-900">
-            <Newspaper className="h-7 w-7 text-blue-600" />
+          <h1 className="flex items-center gap-3 text-xl font-bold text-slate-900 sm:text-2xl">
+            <Newspaper className="h-6 w-6 text-blue-600 sm:h-7 sm:w-7" />
             Blog Posts
           </h1>
           <p className="mt-1 text-sm text-slate-500">Create, edit and manage blog content</p>
@@ -106,8 +106,8 @@ export default function BlogsPage() {
 
       {/* Editor modal */}
       {editing && (
-        <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/50 p-4 pt-12">
-          <div className="w-full max-w-3xl rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/50 p-3 pt-4 sm:p-4 sm:pt-12">
+          <div className="w-full max-w-3xl rounded-2xl border border-slate-200 bg-white p-4 shadow-2xl sm:p-6">
             <div className="mb-5 flex items-center justify-between">
               <h2 className="text-lg font-semibold text-slate-900">
                 {isNew ? 'Create New Post' : 'Edit Post'}
@@ -182,15 +182,13 @@ export default function BlogsPage() {
                 </select>
               </div>
               <div>
-                <label className="mb-1 block text-sm font-medium text-slate-700">
-                  <span className="inline-flex items-center gap-1">
-                    <ImageIcon className="h-4 w-4" /> Image URL
-                  </span>
-                </label>
-                <input
+                <label className="mb-1 block text-sm font-medium text-slate-700">&nbsp;</label>
+              </div>
+              <div className="sm:col-span-2">
+                <ImageUpload
+                  label="Blog Image"
                   value={editing.imageUrl || ''}
-                  onChange={(e) => setEditing({ ...editing, imageUrl: e.target.value })}
-                  className="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                  onChange={(url) => setEditing({ ...editing, imageUrl: url })}
                   placeholder="/images/blog/my-photo.webp or paste URL"
                 />
               </div>
@@ -216,11 +214,11 @@ export default function BlogsPage() {
               </div>
             </div>
 
-            <div className="mt-6 flex gap-3">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <button
                 onClick={handleSave}
                 disabled={!editing.title}
-                className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700 disabled:opacity-50"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700 disabled:opacity-50"
               >
                 <Save className="h-4 w-4" />
                 {isNew ? 'Publish Post' : 'Save Changes'}
@@ -241,43 +239,43 @@ export default function BlogsPage() {
         {blogs.map((blog) => (
           <div
             key={blog.slug}
-            className="flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-colors hover:border-slate-300"
+            className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-colors hover:border-slate-300 sm:flex-row sm:items-center sm:gap-4"
           >
             {blog.imageUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={blog.imageUrl} alt="" className="hidden h-16 w-24 shrink-0 rounded-lg object-cover sm:block" />
+              <img src={blog.imageUrl} alt="" className="h-32 w-full shrink-0 rounded-lg object-cover sm:h-16 sm:w-24" />
             ) : (
               <div className="hidden h-16 w-24 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-400 sm:flex">
                 <Newspaper className="h-6 w-6" />
               </div>
             )}
             <div className="min-w-0 flex-1">
-              <h3 className="truncate font-semibold text-slate-900">{blog.title}</h3>
+              <h3 className="font-semibold text-slate-900">{blog.title}</h3>
               <div className="mt-1 flex flex-wrap gap-2 text-xs text-slate-500">
                 <span className="rounded-full bg-slate-100 px-2 py-0.5">{blog.category}</span>
                 <span>{formatDate(blog.date)}</span>
                 <span>{blog.readTime} min read</span>
               </div>
             </div>
-            <div className="flex shrink-0 gap-1">
+            <div className="flex shrink-0 gap-2 border-t border-slate-100 pt-3 sm:border-0 sm:pt-0">
               <button
                 onClick={() => handleEdit(blog)}
-                className="rounded-lg p-2 text-slate-400 transition-colors hover:bg-blue-50 hover:text-blue-600"
-                aria-label={`Edit ${blog.title}`}
+                className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-slate-200 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-blue-50 hover:text-blue-600 sm:flex-none sm:border-0 sm:p-2"
               >
                 <Pencil className="h-4 w-4" />
+                <span className="sm:hidden">Edit</span>
               </button>
               {deleteConfirm === blog.slug ? (
-                <div className="inline-flex items-center gap-1">
+                <div className="flex flex-1 items-center gap-1 sm:flex-none">
                   <button
                     onClick={() => handleDelete(blog.slug)}
-                    className="rounded-lg bg-red-600 px-3 py-1 text-xs text-white hover:bg-red-700"
+                    className="flex-1 rounded-lg bg-red-600 px-3 py-2 text-xs font-medium text-white hover:bg-red-700 sm:py-1"
                   >
                     Delete
                   </button>
                   <button
                     onClick={() => setDeleteConfirm(null)}
-                    className="rounded-lg px-2 py-1 text-xs text-slate-500 hover:bg-slate-100"
+                    className="rounded-lg px-2 py-2 text-xs text-slate-500 hover:bg-slate-100 sm:py-1"
                   >
                     No
                   </button>
@@ -285,10 +283,10 @@ export default function BlogsPage() {
               ) : (
                 <button
                   onClick={() => setDeleteConfirm(blog.slug)}
-                  className="rounded-lg p-2 text-slate-400 transition-colors hover:bg-red-50 hover:text-red-600"
-                  aria-label={`Delete ${blog.title}`}
+                  className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-red-200 py-2 text-sm font-medium text-red-600 transition-colors hover:bg-red-50 sm:flex-none sm:border-0 sm:p-2 sm:text-slate-400 sm:hover:text-red-600"
                 >
                   <Trash2 className="h-4 w-4" />
+                  <span className="sm:hidden">Delete</span>
                 </button>
               )}
             </div>

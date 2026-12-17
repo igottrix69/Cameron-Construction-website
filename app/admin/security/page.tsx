@@ -66,10 +66,10 @@ export default function SecurityPage() {
   };
 
   return (
-    <div className="p-6 lg:p-8">
+    <div className="p-4 sm:p-6 lg:p-8">
       <div className="mb-8">
-        <h1 className="flex items-center gap-3 text-2xl font-bold text-slate-900">
-          <Shield className="h-7 w-7 text-blue-600" />
+        <h1 className="flex items-center gap-3 text-xl font-bold text-slate-900 sm:text-2xl">
+          <Shield className="h-6 w-6 text-blue-600 sm:h-7 sm:w-7" />
           Security Settings
         </h1>
         <p className="mt-1 text-sm text-slate-500">Change your password and review login activity</p>

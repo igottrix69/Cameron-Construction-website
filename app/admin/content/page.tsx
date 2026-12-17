@@ -7,9 +7,9 @@ import {
   Save,
   CheckCircle2,
   RotateCcw,
-  ImageIcon,
 } from 'lucide-react';
 import { getSectionContent, setContent } from '@/lib/admin/store';
+import { ImageUpload } from '@/components/admin/ImageUpload';
 
 type Field = {
   key: string;
@@ -206,26 +206,26 @@ function ContentEditorInner() {
   };
 
   return (
-    <div className="p-6 lg:p-8">
+    <div className="p-4 sm:p-6 lg:p-8">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="flex items-center gap-3 text-2xl font-bold text-slate-900">
-            <FileText className="h-7 w-7 text-blue-600" />
+          <h1 className="flex items-center gap-3 text-xl font-bold text-slate-900 sm:text-2xl">
+            <FileText className="h-6 w-6 text-blue-600 sm:h-7 sm:w-7" />
             {config.title}
           </h1>
           <p className="mt-1 text-sm text-slate-500">{config.description}</p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-col gap-2 sm:flex-row">
           <button
             onClick={handleReset}
-            className="inline-flex items-center gap-2 rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
+            className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
           >
             <RotateCcw className="h-4 w-4" />
             Reset to Default
           </button>
           <button
             onClick={handleSave}
-            className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
           >
             {saved ? <CheckCircle2 className="h-4 w-4" /> : <Save className="h-4 w-4" />}
             {saved ? 'Saved!' : 'Save Changes'}
@@ -238,10 +238,7 @@ function ContentEditorInner() {
           {config.fields.map((field) => (
             <div key={field.key}>
               <label className="mb-1.5 block text-sm font-medium text-slate-700">
-                {field.type === 'image' && (
-                  <ImageIcon className="mb-0.5 mr-1 inline h-4 w-4 text-slate-400" />
-                )}
-                {field.label}
+                  {field.label}
               </label>
               {field.type === 'textarea' ? (
                 <textarea
@@ -252,22 +249,11 @@ function ContentEditorInner() {
                   placeholder={field.placeholder}
                 />
               ) : field.type === 'image' ? (
-                <div>
-                  <input
-                    value={values[field.key] || ''}
-                    onChange={(e) => setValues({ ...values, [field.key]: e.target.value })}
-                    className="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
-                    placeholder={field.placeholder || 'Image path or URL'}
-                  />
-                  {values[field.key] && (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={values[field.key]}
-                      alt="Preview"
-                      className="mt-2 h-40 rounded-lg object-cover"
-                    />
-                  )}
-                </div>
+                <ImageUpload
+                  value={values[field.key] || ''}
+                  onChange={(url) => setValues({ ...values, [field.key]: url })}
+                  placeholder={field.placeholder || 'Image path or URL'}
+                />
               ) : (
                 <input
                   value={values[field.key] || ''}
