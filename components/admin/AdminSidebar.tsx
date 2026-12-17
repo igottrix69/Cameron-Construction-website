@@ -87,14 +87,11 @@ export function AdminSidebar() {
     >
       {/* Header */}
       <div className="flex h-16 items-center justify-between border-b border-slate-700 px-4">
-        {!collapsed && (
-          <Link href="/admin" className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-500 text-sm font-bold">
-              CC
-            </div>
-            <span className="font-semibold">Cameron CMS</span>
-          </Link>
-        )}
+        <Link href="/admin" className="flex items-center gap-2">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/cc-emblem.png" alt="" aria-hidden draggable={false} className="h-8 w-8 shrink-0 object-contain" />
+          {!collapsed && <span className="font-semibold">Cameron Construction</span>}
+        </Link>
         <button
           onClick={() => setCollapsed((c) => !c)}
           className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-slate-800 hover:text-white"

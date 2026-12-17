@@ -29,10 +29,9 @@ export default function AdminLoginPage() {
     <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 px-4">
       <div className="w-full max-w-md">
         <div className="mb-8 text-center">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-orange-500 text-2xl font-bold text-white shadow-lg">
-            CC
-          </div>
-          <h1 className="text-2xl font-bold text-white">Cameron CMS</h1>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/cc-emblem.png" alt="" aria-hidden draggable={false} className="mx-auto mb-4 h-16 w-16 object-contain drop-shadow-lg" />
+          <h1 className="text-2xl font-bold text-white">Cameron Construction</h1>
           <p className="mt-1 text-sm text-slate-400">Admin Dashboard Login</p>
         </div>
 
