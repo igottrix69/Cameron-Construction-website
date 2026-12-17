@@ -16,7 +16,7 @@ export const photos = {
   environment: '/images/environment.webp',
   about: px(159306),
   companyProfile: '/images/company-profile.webp',
-  team: px(1181622),
+  team: '/images/team.webp',
   services: px(2102587),
   machineryHire: px(2881232),
   equipment: px(1058959),
