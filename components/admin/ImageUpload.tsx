@@ -104,9 +104,9 @@ export function ImageUpload({ value, onChange, label, placeholder }: ImageUpload
         >
           <Upload className={`mb-2 h-8 w-8 ${dragging ? 'text-blue-500' : 'text-slate-400'}`} />
           <p className="text-sm font-medium text-slate-600">
-            {dragging ? 'Drop image here' : 'Drag & drop an image'}
+            {dragging ? 'Drop image here' : 'Upload Image'}
           </p>
-          <p className="mt-1 text-xs text-slate-400">or click to browse</p>
+          <p className="mt-1 text-xs text-slate-400">PNG, JPEG, WebP — drag & drop or click to browse</p>
         </div>
       )}
 
