@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronDown, Menu, Phone, X } from 'lucide-react';
+import { ChevronDown, Menu, Phone, X, Lock } from 'lucide-react';
 import { navItems, site, type NavItem } from '@/lib/data/site';
 import { Logo } from '@/components/brand/Logo';
 import { SocialIcons } from './SocialIcons';
@@ -60,6 +60,10 @@ export function Header() {
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-2 text-sm text-navy-100 sm:px-6 lg:px-8">
           <div className="flex items-center gap-6">
+            <Link href="/admin/login" className="inline-flex items-center gap-1.5 transition-colors hover:text-white">
+              <Lock className="h-3 w-3 text-sky" aria-hidden />
+              Admin Login
+            </Link>
             <a href={`tel:${site.contact.phones[0].replace(/\s/g, '')}`} className="inline-flex items-center gap-2 transition-colors hover:text-white">
               <Phone className="h-3.5 w-3.5 text-sky" aria-hidden />
               {site.contact.phones[0]}
