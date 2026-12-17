@@ -74,10 +74,10 @@ export default function ContactPage() {
                       </span>
                       <div>
                         <h3 className="font-display text-sm font-bold uppercase tracking-wider text-navy">{d.title}</h3>
-                        <div className="mt-1 space-y-0.5 text-sm text-gray-mid">
+                        <div className="mt-1 text-sm text-gray-mid">
                           {d.lines.map((line, i) =>
                             d.hrefs?.[i] ? (
-                              <a key={line} href={d.hrefs[i]} className="block transition-colors hover:text-orange">
+                              <a key={line} href={d.hrefs[i]} className="block py-3 transition-colors hover:text-orange">
                                 {line}
                               </a>
                             ) : (

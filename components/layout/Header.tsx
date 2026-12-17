@@ -158,7 +158,7 @@ export function Header() {
 
         <button
           type="button"
-          className="inline-flex items-center justify-center rounded-lg p-2 text-white lg:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-white lg:hidden"
           aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={mobileOpen}
           onClick={() => setMobileOpen((v) => !v)}
@@ -212,7 +212,7 @@ export function Header() {
                             >
                               <Link
                                 href={item.href}
-                                className="block py-2 pl-4 text-sm font-medium text-sky"
+                                className="block py-3 pl-4 text-sm font-medium text-sky"
                               >
                                 All {item.label}
                               </Link>
@@ -220,7 +220,7 @@ export function Header() {
                                 <Link
                                   key={child.href}
                                   href={child.href}
-                                  className="block py-2 pl-4 text-sm text-navy-100 hover:text-white"
+                                  className="block py-3 pl-4 text-sm text-navy-100 hover:text-white"
                                 >
                                   {child.label}
                                 </Link>

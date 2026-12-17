@@ -30,7 +30,7 @@ export function SocialIcons({
               rel="noopener noreferrer"
               aria-label={s.name}
               className={cn(
-                'inline-flex h-9 w-9 items-center justify-center rounded-full transition-all duration-300',
+                'inline-flex h-11 w-11 items-center justify-center rounded-full transition-all duration-300',
                 itemClassName,
               )}
             >

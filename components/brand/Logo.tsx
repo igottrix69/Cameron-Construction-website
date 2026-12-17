@@ -37,7 +37,7 @@ export function Logo({ onDark = false, className, withText = true, href = '/' }:
           <span className={cn('font-display text-base font-extrabold tracking-tight sm:text-lg', textMain)}>
             CAMERON CONSTRUCTION
           </span>
-          <span className="mt-0.5 font-display text-[0.7rem] font-bold uppercase tracking-[0.35em] text-orange">
+          <span className="mt-0.5 font-display text-xs font-bold uppercase tracking-[0.35em] text-orange">
             Services
           </span>
         </span>
@@ -47,7 +47,7 @@ export function Logo({ onDark = false, className, withText = true, href = '/' }:
 
   if (href === null) return content;
   return (
-    <Link href={href} aria-label="Cameron Construction Services — home" className="inline-flex">
+    <Link href={href} aria-label="Cameron Construction Services — home" className="inline-flex min-h-[44px] items-center">
       {content}
     </Link>
   );

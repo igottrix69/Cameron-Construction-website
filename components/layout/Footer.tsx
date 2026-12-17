@@ -9,12 +9,12 @@ function FooterCol({ title, links }: { title: string; links: { label: string; hr
   return (
     <div>
       <h3 className="font-display text-sm font-bold uppercase tracking-wider text-white">{title}</h3>
-      <ul className="mt-4 space-y-2.5">
+      <ul className="mt-4 space-y-1">
         {links.map((l) => (
           <li key={l.href}>
             <Link
               href={l.href}
-              className="group inline-flex items-center gap-1 text-sm text-navy-100 transition-colors hover:text-orange"
+              className="group inline-flex items-center gap-1 py-3 text-sm text-navy-100 transition-colors hover:text-orange"
             >
               {l.label}
               <ArrowUpRight className="h-3 w-3 -translate-x-1 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" />
@@ -60,7 +60,7 @@ export function Footer() {
               </li>
               <li className="flex gap-3">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-sky" aria-hidden />
-                <a href={`mailto:${site.contact.email}`} className="transition-colors hover:text-orange">
+                <a href={`mailto:${site.contact.email}`} className="inline-block py-3 transition-colors hover:text-orange">
                   {site.contact.email}
                 </a>
               </li>
@@ -68,7 +68,7 @@ export function Footer() {
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-sky" aria-hidden />
                 <span className="flex flex-col">
                   {site.contact.phones.map((p) => (
-                    <a key={p} href={`tel:${p.replace(/\s/g, '')}`} className="transition-colors hover:text-orange">
+                    <a key={p} href={`tel:${p.replace(/\s/g, '')}`} className="inline-block py-3 transition-colors hover:text-orange">
                       {p}
                     </a>
                   ))}
@@ -77,10 +77,10 @@ export function Footer() {
             </ul>
             <div className="mt-5">
               <h4 className="text-xs font-semibold uppercase tracking-wider text-navy-200">Recruitment</h4>
-              <ul className="mt-2 space-y-1.5">
+              <ul className="mt-2 space-y-1">
                 {recruitmentLinks.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className="text-sm text-navy-100 transition-colors hover:text-orange">
+                    <Link href={l.href} className="inline-block py-3 text-sm text-navy-100 transition-colors hover:text-orange">
                       {l.label}
                     </Link>
                   </li>
