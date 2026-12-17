@@ -244,6 +244,13 @@ export function Header() {
                   <Button href="/contact" variant="primary" className="w-full">
                     Get in touch
                   </Button>
+                  <Link
+                    href="/admin/login"
+                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/10 py-3 text-sm text-navy-100 transition-colors hover:bg-white/5 hover:text-white"
+                  >
+                    <Lock className="h-3.5 w-3.5 text-sky" aria-hidden />
+                    Admin Login
+                  </Link>
                   <SocialIcons
                     className="justify-center"
                     itemClassName="bg-white/10 text-white hover:bg-white/20"
